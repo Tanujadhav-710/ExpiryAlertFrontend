@@ -1,24 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Login from "./Login";
+import Register from "./Register";
+import Dashboard from "./Dashboard";
+
+function Home() {
+  return (
+    <div
+      style={{
+        textAlign: "center",
+        marginTop: "100px",
+      }}
+    >
+      <h1>Expiry Alert</h1>
+      <p>Track expiry dates of medicines, groceries and cosmetics</p>
+
+      <Link to="/login">
+        <button style={{ margin: "10px", padding: "10px 20px" }}>
+          Login
+        </button>
+      </Link>
+
+      <Link to="/register">
+        <button style={{ margin: "10px", padding: "10px 20px" }}>
+          Register
+        </button>
+      </Link>
+    </div>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
